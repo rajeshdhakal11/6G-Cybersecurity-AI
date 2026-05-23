@@ -1,0 +1,47 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: 6g_postgres
+    environment:
+      - POSTGRES_DB=ids_db
+      - POSTGRES_USER=ids_user
+      - POSTGRES_PASSWORD=ids_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  backend:
+    build: .
+    container_name: 6g_backend
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./models:/app/models
+      - ./data:/app/data
+    environment:
+      - PYTHONUNBUFFERED=1
+      - DATABASE_URL=postgresql://ids_user:ids_pass@postgres:5432/ids_db
+    depends_on:
+      - postgres
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: 6g_frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+# Usage:
+#   docker compose up --build        # first time
+#   docker compose up -d             # background
+#   docker compose down              # stop
+
+volumes:
+  postgres_data:

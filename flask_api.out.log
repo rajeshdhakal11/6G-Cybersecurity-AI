@@ -1,0 +1,4 @@
+2026-04-27 22:42:14 | INFO     | __main__ | Routes: /api/health /api/models /api/predict /api/evaluate /api/history /api/export /api/stream
+2026-04-27 22:42:14 | INFO     | __main__ | Starting API on 0.0.0.0:5000 (debug=False)
+ * Serving Flask app 'app'
+ * Debug mode: off
